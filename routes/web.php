@@ -7,5 +7,14 @@ Route::get('/', function () {
 });
 
 Route::get('/intro', function(){
-    return view('intro.intro');
+   $guests= [
+    ["name"=>"Truphy", "skill"=>"Software development", "id"=>"1"],
+    ["name"=>"Ashney", "skill"=>"Software development", "id"=>"2"],
+    ];
+    return view('intro.intro', ["greetings"=>"hello", "guests"=>$guests]);
+});
+
+Route::get('/intro/{id}', function($id){
+    
+    return view('intro.show', ["id"=>$id]);
 });
